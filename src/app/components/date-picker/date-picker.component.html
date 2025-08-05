@@ -1,0 +1,58 @@
+<div class="date-picker-container" role="region" aria-labelledby="date-picker-title">
+  <div class="date-picker-header">
+    <h2 id="date-picker-title" class="date-picker-title">Select a Date</h2>
+    <p class="date-picker-description" id="date-picker-description">Choose any date to calculate the difference from today</p>
+  </div>
+
+  <div class="date-picker-content">
+    <div class="date-input-section">
+      <mat-form-field appearance="outline" class="date-input-field">
+        <mat-label id="date-input-label">Pick a date</mat-label>
+        <input 
+          matInput 
+          [matDatepicker]="picker" 
+          [formControl]="dateControl"
+          placeholder="Choose a date"
+          [max]="maxDate"
+          class="date-input"
+          aria-label="Date picker input"
+          aria-describedby="date-input-help"
+          aria-required="true"
+          role="textbox"
+          [attr.aria-invalid]="dateControl.invalid && dateControl.touched">
+        <mat-datepicker-toggle matSuffix [for]="picker" aria-label="Open date picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker [touchUi]="false" [xPosition]="'start'" [yPosition]="'below'"></mat-datepicker>
+        
+        <mat-error *ngIf="dateControl.hasError('required')" id="date-input-error" role="alert">
+          Please select a date
+        </mat-error>
+        
+        <mat-hint id="date-input-help" class="sr-only">
+          Use the date picker to select a date. Press Enter to confirm your selection.
+        </mat-hint>
+      </mat-form-field>
+    </div>
+
+    <div class="date-picker-actions">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        (click)="clearDate()"
+        class="clear-button"
+        [disabled]="!hasValidDate()"
+        aria-label="Clear selected date"
+        [attr.aria-describedby]="hasValidDate() ? 'clear-button-help' : 'clear-button-disabled'">
+        Clear Date
+      </button>
+      
+      <div *ngIf="hasValidDate()" class="selected-date-info" role="status" aria-live="polite">
+        <p class="selected-date-label" id="clear-button-help">Selected Date:</p>
+        <p class="selected-date-value" aria-label="Selected date">{{ getFormattedDate() }}</p>
+      </div>
+      
+      <div *ngIf="!hasValidDate()" class="sr-only" id="clear-button-disabled">
+        Clear button is disabled because no date is selected
+      </div>
+    </div>
+  </div>
+</div>

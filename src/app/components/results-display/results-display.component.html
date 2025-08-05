@@ -1,0 +1,63 @@
+<div class="results-display-container" role="region" aria-labelledby="results-title">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container" role="status" aria-live="polite">
+    <mat-spinner diameter="40" aria-label="Loading calculation"></mat-spinner>
+    <p class="loading-text" id="loading-text">Calculating...</p>
+  </div>
+
+  <!-- Results Display -->
+  <div *ngIf="!isLoading && result" class="results-content">
+    <mat-card class="results-card" role="article">
+      <mat-card-content>
+        <!-- Today Special Case -->
+        <div *ngIf="isToday()" class="today-result" role="status" aria-live="polite">
+          <div class="today-result-content">
+            <h2 class="today-title" id="today-title">Today!</h2>
+            <p class="today-date">{{ getFormattedDate() }}</p>
+          </div>
+        </div>
+
+        <!-- Regular Results -->
+        <div *ngIf="!isToday()" class="regular-result">
+          <div class="result-header">
+            <h2 class="result-title" id="results-title">{{ getFormattedDate() }}</h2>
+          </div>
+
+          <div class="result-main">
+            <div class="number-display" role="status" aria-live="polite">
+              <span class="number-value font-mono">
+                {{ currentValue | number:'1.0-0' }}
+              </span>
+              <span class="number-unit">{{ getFormatText() }}</span>
+            </div>
+
+            <div class="direction-indicator" role="status" aria-live="polite">
+              <span class="direction-icon" [class]="getDirectionColor()" aria-hidden="true">
+                {{ getDirectionIcon() }}
+              </span>
+              <span class="direction-text" [class]="getDirectionColor()">
+                {{ getDirectionText() }}
+              </span>
+            </div>
+
+            <div class="result-summary" role="status" aria-live="polite">
+              <p class="result-summary-text">
+                <span class="result-summary-value">{{ currentValue | number:'1.0-0' }} {{ getFormatText() }}</span>
+                {{ getDirectionText() }} {{ getFormattedDate() }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- No Result State -->
+  <div *ngIf="!isLoading && !result" class="no-result" role="status" aria-live="polite">
+    <div class="no-result-content">
+      <div class="no-result-icon" aria-hidden="true">📅</div>
+      <h3 class="no-result-title" id="no-result-title">No Date Selected</h3>
+      <p class="no-result-description" aria-describedby="no-result-title">Select a date above to see the calculation</p>
+    </div>
+  </div>
+</div>

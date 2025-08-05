@@ -1,0 +1,43 @@
+<div class="format-selector-container" role="region" aria-labelledby="format-selector-title">
+  <div class="format-selector-header">
+    <h3 class="format-selector-title" id="format-selector-title">Display Format</h3>
+    <p class="format-selector-description" id="format-selector-description">Choose how to display the time difference</p>
+  </div>
+
+  <div class="format-selector-content">
+    <mat-button-toggle-group 
+      [value]="currentFormat" 
+      (change)="onFormatChange($event.value)"
+      class="format-toggle-group"
+      role="radiogroup"
+      aria-labelledby="format-selector-title"
+      aria-describedby="format-selector-description">
+      
+      <mat-button-toggle 
+        *ngFor="let format of formats" 
+        [value]="format.value"
+        class="format-toggle-button"
+        [class.selected]="isSelected(format.value)"
+        role="radio"
+        [attr.aria-checked]="isSelected(format.value)"
+        [attr.aria-label]="'Switch to ' + format.label + ' format'"
+        [attr.aria-describedby]="'format-' + format.value + '-description'">
+        
+        <div class="format-toggle-content">
+          <span class="format-icon" aria-hidden="true">{{ format.icon }}</span>
+          <span class="format-label">{{ format.label }}</span>
+        </div>
+        
+        <div class="sr-only" [id]="'format-' + format.value + '-description'">
+          {{ format.label }} format displays the time difference in {{ format.label.toLowerCase() }}
+        </div>
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="format-info" role="status" aria-live="polite">
+    <p class="format-info-text">
+      Currently showing: <span class="format-info-value" aria-label="Current format">{{ getFormatLabel(currentFormat) }}</span>
+    </p>
+  </div>
+</div>
